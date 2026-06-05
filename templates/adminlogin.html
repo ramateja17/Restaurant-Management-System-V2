@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-login-container">
+
+    <div class="admin-login-box">
+
+        <h2>Admin Login</h2>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="admin_id" placeholder="Enter Admin ID" required>
+
+            <input type="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>
+            New Admin?
+            <a href="{% url 'adminregister' %}">
+            Create Account
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

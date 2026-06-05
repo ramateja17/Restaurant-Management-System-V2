@@ -1,0 +1,56 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=7">
+{% endblock %}
+
+{% block content %}
+
+{% include 'usernavbar.html' %}
+
+<div class="cart-section">
+
+    <h1>Generate Bill</h1>
+
+    {% for item in cart_items %}
+
+    <div class="cart-card">
+
+        <img src="{{ item.menu_item.image.url }}">
+
+        <div>
+
+            <h2>{{ item.menu_item.item_name }}</h2>
+
+            <p>Price : ₹{{ item.menu_item.price }}</p>
+
+            <p>Quantity : {{ item.quantity }}</p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="generate-btn">
+            Generate Bill
+        </button>
+
+    </form>
+
+    {% if grand_total %}
+
+    <h2 class="cart-total">
+        Grand Total : ₹{{ grand_total }}
+    </h2>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

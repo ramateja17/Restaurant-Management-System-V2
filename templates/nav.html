@@ -1,0 +1,35 @@
+{% load static %}
+
+<div class="navbar">
+
+    <div class="left-section">
+
+        <button class="back-btn" onclick="history.back()">
+            &#8592;
+        </button>
+
+        <h3 class="logo">
+            Restaurant Management System
+        </h3>
+
+    </div>
+
+    <div class="center-section">
+
+        <img src="{% static 'images/logo2.jpg' %}"
+             alt="Logo"
+             class="nav-logo">
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'adminlogin' %}">Admin</a>
+
+        <a href="{% url 'userlogin' %}">User</a>
+
+    </div>
+
+</div>

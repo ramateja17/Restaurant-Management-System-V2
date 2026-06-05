@@ -1,0 +1,37 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+
+{% include 'usernavbar.html' %}
+
+<div class="cart-section">
+
+    <h1>My Cart</h1>
+
+    {% for item in cart_items %}
+
+    <div class="cart-card">
+
+        <img src="{{ item.menu_item.image.url }}" alt="Food Image">
+
+        <div>
+            <h2>{{ item.menu_item.item_name }}</h2>
+            <p>Price: ₹{{ item.menu_item.price }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Total: ₹{{ item.total_price }}</p>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <h2 class="cart-total">Grand Total: ₹{{ total }}</h2>
+
+</div>
+
+{% endblock %}

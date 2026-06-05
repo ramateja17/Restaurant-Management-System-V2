@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=5">
+{% endblock %}
+
+{% block content %}
+
+{% include 'usernavbar.html' %}
+
+<div class="cart-section">
+
+    <h1>Restaurant Bill</h1>
+
+    <table border="1" style="margin:auto; background:white; color:black;">
+
+        <tr>
+            <th>Item Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+
+        {% for item in cart_items %}
+
+        <tr>
+            <td>{{ item.menu_item.item_name }}</td>
+            <td>₹{{ item.menu_item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.total_price }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <h2 style="text-align:center; color:orange; margin-top:20px;">
+        Grand Total : ₹{{ grand_total }}
+    </h2>
+
+</div>
+
+{% endblock %}

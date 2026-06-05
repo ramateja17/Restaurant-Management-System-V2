@@ -1,0 +1,56 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=2">{% endblock %}
+
+{% block content %}
+
+{% include 'usernavbar.html' %}
+
+<div class="user-menu-section">
+
+    <h1>Restaurant Menu</h1>
+
+    <div class="user-menu-container">
+
+        {% for item in menu %}
+
+        <div class="user-menu-card">
+
+            <img src="{{ item.image.url }}" alt="Food Image">
+
+            <div class="user-menu-info">
+
+                <h2>{{ item.item_name }}</h2>
+
+                <p class="category">{{ item.category }}</p>
+
+                <p class="price">₹{{ item.price }}</p>
+
+                <form method="POST" action="{% url 'addtocart' item.id %}">
+                    {% csrf_token %}
+
+                    <input type="number"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           class="quantity-input">
+
+                    <button type="submit" class="cart-btn">
+                        Add To Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

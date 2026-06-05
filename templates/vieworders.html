@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'adminnavbar.html' %}
+
+<h1 style="text-align:center;">
+    View Orders
+</h1>
+
+<table border="1"
+       style="margin:auto;">
+
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Total Amount</th>
+        <th>Date</th>
+    </tr>
+
+    {% for order in orders %}
+
+    <tr>
+
+        <td>{{ order.id }}</td>
+
+        <td>{{ order.customer.customer_name }}</td>
+
+        <td>₹{{ order.total_amount }}</td>
+
+        <td>{{ order.order_date }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

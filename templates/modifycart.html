@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=4">
+{% endblock %}
+
+{% block content %}
+
+{% include 'usernavbar.html' %}
+
+<div class="cart-section">
+
+    <h1>Modify Cart</h1>
+
+    {% for item in cart_items %}
+
+    <div class="cart-card">
+
+        <img src="{{ item.menu_item.image.url }}">
+
+        <div>
+
+            <h2>{{ item.menu_item.item_name }}</h2>
+
+            <p>Quantity : {{ item.quantity }}</p>
+
+            <p>Total : ₹{{ item.total_price }}</p>
+
+            <a href="{% url 'deletecart' item.id %}">
+                Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

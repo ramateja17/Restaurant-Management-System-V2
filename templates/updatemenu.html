@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'adminnavbar.html' %}
+
+<div class="admin-login-container">
+
+    <div class="admin-login-box">
+
+        <h2>Update Menu Item</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="text" name="item_name" value="{{ menu.item_name }}" required>
+
+            <input type="number" name="price" value="{{ menu.price }}" required>
+
+            <input type="text" name="category" value="{{ menu.category }}" required>
+
+            <input type="file" name="image">
+
+            <button type="submit">Update Item</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

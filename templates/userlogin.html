@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/user.css' %}?v=2">{% endblock %}
+
+{% block content %}
+
+<div class="admin-login-container">
+
+    <div class="admin-login-box">
+
+        <h2>User Login</h2>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="customer_name" placeholder="Enter Your Name" required>
+
+            <input type="text" name="phone_number" placeholder="Enter 10 Digit Phone Number" maxlength="10" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

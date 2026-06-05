@@ -1,0 +1,58 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'adminnavbar.html' %}
+
+<div class="menu-section">
+
+    <h1>Manage Menu</h1>
+
+    <div class="menu-container">
+
+        {% for item in menu %}
+
+        <div class="menu-card">
+
+            <img src="{{ item.image.url }}" alt="Food Image">
+
+            <div class="menu-info">
+
+                <h2>{{ item.item_name }}</h2>
+
+                <p class="category">
+                    {{ item.category }}
+                </p>
+
+                <p class="price">
+                    ₹{{ item.price }}
+                </p>
+
+                <div class="menu-actions">
+
+                    <a href="{% url 'updatemenu' item.id %}" class="edit-btn">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'deletemenu' item.id %}" class="delete-btn">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

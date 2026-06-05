@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% include 'adminnavbar.html' %}
+
+<h1 style="text-align:center; color:orange;">
+    Day Wise Profit
+</h1>
+
+<table border="1" style="margin:auto; color:white; border-collapse:collapse;">
+    <tr>
+        <th>Date</th>
+        <th>Total Sales</th>
+        <th>Profit 10%</th>
+    </tr>
+
+    {% for item in profit_data %}
+    <tr>
+        <td>{{ item.date }}</td>
+        <td>₹{{ item.total_sales }}</td>
+        <td>₹{{ item.profit }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
